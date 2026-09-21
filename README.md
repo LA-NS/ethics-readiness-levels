@@ -7,9 +7,9 @@ ERL (Ethics Readiness Levels) / LPERL Assessment Tool is a completely local Flas
 - **Comprehensive Assessment**: Uses validated framework questions across core and domain-specific blocks
 - **Multi-block Evaluation**: Dynamically includes relevant assessment blocks based on your project:
   - **Zero Case** (Basic Ethics) - included for all projects (35 questions)
-  - **GDPR Block** - for projects using personal data (41 questions) 
+  - **GDPR Block** - for projects using personal data (21 questions)
   - **AI Act Block** - for projects using artificial intelligence (30 questions)
-  - **LED Block** - for Law Enforcement Agency products (23 questions)
+  - **LED Block** - for Law Enforcement Agency products (17 questions)
   - **Healthcare AI Block (AIOLIA route)** - optional healthcare-focused AI assessment
   - **Public Administration AIA Block** - standalone algorithmic impact assessment route
 

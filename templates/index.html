@@ -157,46 +157,8 @@
             text-align: center;
         }
 
-        /* Progress styles */
-        .progress-container {
-            background: #fff;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            padding: 15px;
-            margin: 20px 0;
-            display: none;
-        }
-
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .progress-text {
-            font-weight: bold;
-            color: #333;
-        }
-
         .score-display {
             display: none;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background-color: #ddd;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background-color: #333;
-            border-radius: 4px;
-            transition: width 0.3s ease;
-            width: 0%;
         }
 
         /* Participant names top bar */
@@ -1587,16 +1549,6 @@
             </form>
         </div>
 
-        <!-- Progress Section -->
-        <div id="progress-container" class="progress-container">
-            <div class="progress-info">
-                <span class="progress-text" id="progress-text">Progress</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progress-fill"></div>
-            </div>
-        </div>
-
         <!-- Real-time Chart Section -->
 
 
@@ -1662,8 +1614,6 @@
     </footer>
 
     <script>
-        let currentQuestionCount = 0;
-        let totalQuestions = 0;
         let isProcessing = false;
         let lifelinesRemaining = 10;
         let chartScores = [4];
@@ -1855,7 +1805,6 @@
                         hideLoading();
                         $('#setup').hide();
                         $('#main-layout').removeClass('setup-centered');
-                        $('#progress-container').show();
                         chartScores = [4];
                         chartIndicators = [];
                         assessmentTrace = [];
@@ -1922,7 +1871,6 @@
                         }
                         currentScoreValue = parseFloat(response.score);
                         updateScore(response.score);
-                        currentQuestionCount++;
                         getNextQuestion();
                     },
                     error: function() {
@@ -1955,9 +1903,7 @@
                             lifelinesRemaining = response.lifelines_remaining;
                             updateLifelinesDisplay();
                         }
-                        
                         displayQuestion(response.question, response.score);
-                        updateProgress();
                     } else {
                         console.log('No question found, showing results');
                         displayResults(response);
@@ -2096,7 +2042,6 @@
 
         function displayResults(response) {
             $('#question-card').addClass('hidden');
-            $('#progress-container').hide();
             renderRealtimeChart(chartScores, chartIndicators);
             currentAssessmentResult = response;
             
@@ -2702,12 +2647,6 @@
                 downloadChart();
             });
         });
-
-        function updateProgress() {
-            const progress = Math.min((currentQuestionCount / 20) * 100, 95);
-            $('#progress-fill').css('width', progress + '%');
-            $('#progress-text').text(`Question ${currentQuestionCount + 1}`);
-        }
 
         function showLoading() {
             $('#loading').show();

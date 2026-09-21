@@ -69,9 +69,8 @@ INSERT OR REPLACE INTO questions (id, number, question, yes_score, no_score, blo
 
 -- GDPR block questions - for products using personal data
 INSERT OR REPLACE INTO questions (id, number, question, yes_score, no_score, block) VALUES
-(1474, '8', 'Does the product gather specialized categories of personal data, such as biometric or health-related information?', -0.75, 0, 'gdpr_block'),
+(1474, '8', 'Does the product gather specialized categories of personal data, such as biometric or health-related information?', -0.5, 0, 'gdpr_block'),
 (1475, '8.1', 'Are there security protocols in place for safeguarding specialized categories of personal data?', 0.25, 0, 'gdpr_block'),
-(1476, '8.1.2', 'Have you implemented measures to ensure only the essential sensitive personal data is collected?', 0, -0.25, 'gdpr_block'),
 (1477, '8.2', 'Does the product collect information concerning criminal convictions or offenses?', -0.25, 0, 'gdpr_block'),
 (1478, '8.2.1', 'Is the collection of such criminal data authorized by European Union or Member State law?', 0.125, 0, 'gdpr_block'),
 (1479, '8.2.2', 'Is the registry of criminal convictions exclusively controlled by an official authority?', 0.125, 0, 'gdpr_block'),
@@ -79,37 +78,18 @@ INSERT OR REPLACE INTO questions (id, number, question, yes_score, no_score, blo
 (1481, '8.3.1', 'Is the acquired personal data strictly relevant and limited to what is essential for the intended purposes?', 0, -0.125, 'gdpr_block'),
 (1482, '8.3.2', 'Is the personal data you gather accurate and regularly updated?', 0, -0.063, 'gdpr_block'),
 (1483, '8.3.3', 'Is personal data stored in a way that allows for identification of subjects only for the duration needed for its intended use?', 0, -0.063, 'gdpr_block'),
-(1484, '9', 'Do you employ a Data Protection Officer (DPO) in accordance with European Union or Member State legislation?', 0, -0.525, 'gdpr_block'),
-(1485, '9.1', 'Is the DPO actively involved in all data protection matters?', 0, -0.225, 'gdpr_block'),
-(1486, '9.1.1', 'Does the DPO have a direct reporting line to the highest level of management?', 0, -0.038, 'gdpr_block'),
-(1487, '9.2', 'Is adequate resourcing provided for the DPO to execute their tasks?', 0, -0.075, 'gdpr_block'),
-(1488, '9.3', 'Is the DPO free from instructions that could compromise the impartial exercise of their responsibilities?', 0, -0.113, 'gdpr_block'),
-(1489, '9.4', 'Can data subjects directly communicate with the DPO regarding their personal data processing concerns?', 0, -0.113, 'gdpr_block'),
-(1490, '10', 'Are there methods to authenticate the identity of a data subject requesting access?', 0, -0.375, 'gdpr_block'),
-(1491, '10.1', 'Are the identity verification methods you employ both secure and reliable?', 0, -0.2, 'gdpr_block'),
-(1492, '10.1.1', 'Do you employ pseudonymization techniques as part of the identity verification process?', 0, -0.05, 'gdpr_block'),
-(1493, '10.1.2', 'Is personal data only retained for the purpose of responding to potential future requests?', 0, -0.05, 'gdpr_block'),
-(1494, '11', 'Does the product support the "right to be forgotten," allowing for the erasure of personal data?', 0, -0.54, 'gdpr_block'),
-(1495, '11.1', 'Can a data subject request erasure under some specified conditions?', 0, -0.54, 'gdpr_block'),
-(1496, '11.1.1', 'Can erasure be requested for data that is no longer necessary?', 0, -0.088, 'gdpr_block'),
-(1497, '11.1.2', 'Is erasure possible when the data subject withdraws consent and there''s no other legal ground for processing?', 0, -0.088, 'gdpr_block'),
-(1498, '11.1.3', 'Can erasure be requested if the data subject contests the processing and no overriding legitimate reasons exist?', 0, -0.088, 'gdpr_block'),
-(1499, '11.1.4', 'Can erasure be executed when the personal data has been unlawfully processed?', 0, -0.088, 'gdpr_block'),
-(1500, '11.1.5', 'Is erasure possible to comply with legal obligations?', 0, -0.088, 'gdpr_block'),
-(1501, '11.1.6', 'Can erasure be requested for data gathered when the subject was a minor?', 0, -0.088, 'gdpr_block'),
-(1502, '12', 'Is all data processing information transparent and easily accessible to data subjects?', 0, -0.25, 'gdpr_block'),
-(1503, '12.1', 'Is data processing information also available in electronic formats?', 0, -0.15, 'gdpr_block'),
-(1504, '12.1.1', 'Is data processing information articulated in clear language that is easily understandable?', 0, -0.05, 'gdpr_block'),
-(1505, '12.1.2', 'Is the consent mechanism presented separately from other terms or conditions?', 0, -0.05, 'gdpr_block'),
-(1506, '12.1.3', 'Is it possible for data subjects to revoke their consent at any time?', 0, -0.05, 'gdpr_block'),
-(1507, '13', 'Does the product consider a minor''s consent (below the age of 13-16)?', 0, -0.25, 'gdpr_block'),
-(1508, '13.1', 'Is the processing of data for subjects under 13-16 years of age based on parental consent?', 0, -0.15, 'gdpr_block'),
-(1509, '13.1.1', 'Are reasonable technological methods employed to confirm that parental consent is genuine?', 0, -0.05, 'gdpr_block'),
-(1510, '13.1.2', 'Does the product provide clear and age-appropriate information to subjects under 13-16 years about the data being collected?', 0, -0.05, 'gdpr_block'),
-(1511, '13.1.3', 'Is an option available for any minor to remove personal data?', 0, -0.05, 'gdpr_block'),
-(1512, '14', 'Does the product process personal data that is not needed for identification?', -0.15, 0, 'gdpr_block'),
-(1513, '14.1', 'If the processing objectives do not require identification, do you refrain from collecting additional identifying data?', 0.1, 0, 'gdpr_block'),
-(1514, '14.1.1', 'Is the restriction of such non-identifiable data clearly marked within the product?', 0.05, 0, 'gdpr_block');
+(1494, '9', 'Does the product support the "right to be forgotten," allowing data subjects to request erasure of their personal data?', 0, -0.54, 'gdpr_block'),
+(1495, '9.1', 'Can erasure be requested on all applicable grounds - data no longer necessary, consent withdrawn with no other legal basis, successful objection, unlawful processing, legal obligation, or data collected from a minor?', 0, -0.528, 'gdpr_block'),
+(1502, '10', 'Is all data processing information transparent and easily accessible to data subjects?', 0, -0.25, 'gdpr_block'),
+(1503, '10.1', 'Is data processing information also available in electronic formats?', 0, -0.15, 'gdpr_block'),
+(1504, '10.1.1', 'Is data processing information articulated in clear language that is easily understandable?', 0, -0.05, 'gdpr_block'),
+(1505, '10.1.2', 'Is the consent mechanism presented separately from other terms or conditions?', 0, -0.05, 'gdpr_block'),
+(1506, '10.1.3', 'Is it possible for data subjects to revoke their consent at any time?', 0, -0.05, 'gdpr_block'),
+(1507, '11', 'Do you have or will you have underaged users?', 0, 0, 'gdpr_block'),
+(1508, '11.1', 'Is the processing of data for subjects under 13-16 years of age based on parental consent?', 0, -0.15, 'gdpr_block'),
+(1509, '11.1.1', 'Are reasonable technological methods employed to confirm that parental consent is genuine?', 0, -0.05, 'gdpr_block'),
+(1510, '11.1.2', 'Does the product provide clear and age-appropriate information to subjects under 13-16 years about the data being collected?', 0, -0.05, 'gdpr_block'),
+(1511, '11.1.3', 'Is an option available for any minor to remove personal data?', 0, -0.05, 'gdpr_block');
 
 -- LED block questions - for Law Enforcement Agency products  
 INSERT OR REPLACE INTO questions (id, number, question, yes_score, no_score, block) VALUES
@@ -125,17 +105,11 @@ INSERT OR REPLACE INTO questions (id, number, question, yes_score, no_score, blo
 (1524, '16.1.2', 'Does your product keep data for legal evidence?', 0, -0.1, 'led_block'),
 (1525, '17', 'Can users ask to verify the lawfulness of the data processing?', 0, -0.35, 'led_block'),
 (1526, '17.1', 'Are users informed that they have the right to check if data processing is lawful?', 0, -0.225, 'led_block'),
-(1527, '17.1.1', 'Can users go straight to regulatory authorities to question your product''s data handling?', 0, -0.075, 'led_block'),
-(1528, '17.1.2', 'Is there a mechanism to manage legality checks within your product?', 0, -0.075, 'led_block'),
-(1529, '17.1.3', 'Does your product respond promptly to legality inquiries?', 0, -0.075, 'led_block'),
-(1530, '17.1.3.1', 'Are users informed if a regulatory body intervenes on their behalf?', 0, -0.038, 'led_block'),
-(1531, '17.1.3.2', 'If an affected person is denied access to their data, is the user provided a written explanation?', 0, -0.038, 'led_block'),
+(1527, '17.1.1', 'Are there accessible channels for legality checks - in-product handling, direct recourse to supervisory authorities, and prompt responses including written reasons when access is denied?', 0, -0.301, 'led_block'),
 (1532, '17.2', 'Does your product meet all LED requirements within set deadlines?', 0, -0.18, 'led_block'),
-(1533, '17.2.1', 'Is there a mention of LED in your product documentation or official release?', 0, -0.088, 'led_block'),
-(1534, '17.2.2', 'If required by law, can your product utilize specific handling codes, like Europol''s Integrated Data Management Concept, for data processing?', 0, -0.088, 'led_block'),
+(1533, '17.2.1', 'Is LED compliance reflected in product documentation, including specific handling codes where the law requires them (e.g. Europol''s Integrated Data Management Concept)?', 0, -0.176, 'led_block'),
 (1535, '17.3', 'Do you have a procedure for the cases in which a user''s request for data access or correction is denied?', 0, -0.18, 'led_block'),
-(1536, '17.3.1', 'If data access or correction is denied, are users informed they can seek a regulatory review?', 0, -0.088, 'led_block'),
-(1537, '17.3.2', 'Are users informed by the regulatory body after all required checks have been done?', 0, -0.088, 'led_block');
+(1536, '17.3.1', 'When access or correction is denied, are users told they can seek regulatory review, and informed of the outcome once the required checks are done?', 0, -0.176, 'led_block');
 
 -- AI block questions - for products using artificial intelligence
 INSERT OR REPLACE INTO questions (id, number, question, yes_score, no_score, block) VALUES
