@@ -19,10 +19,11 @@
             min-height: 100vh;
         }
 
-        /* Main layout container with left bot help, center content, right chart */
+        /* Main layout container with center content, right chart */
         .main-layout {
             display: flex;
             flex: 1;
+            justify-content: center;
             max-width: 1400px;
             margin: 0 auto;
             width: 100%;
@@ -1326,29 +1327,6 @@
     </div>
 
     <div class="main-layout setup-centered" id="main-layout">
-        <!-- Left Sidebar: Bot Help -->
-        <div class="bot-help-sidebar" id="bot-help-sidebar">
-            <div class="bot-help-widget">
-                <h4>🤖 AI Assistant</h4>
-                <div class="lifeline-display">
-                    <span class="lifeline-count" id="lifelines-count-sidebar">💡 10</span>
-                    <span class="lifeline-label">Hints Left</span>
-                </div>
-                <button id="bot-help-btn" class="bot-help-btn-sidebar" onclick="getBotHelp()">
-                    Get Help with This Question
-                </button>
-                <div id="bot-hint-container" class="bot-hint-container-sidebar" style="display: none; margin-top: 15px;">
-                    <div class="bot-hint-header">
-                        <span>💡 AI Hint</span>
-                        <button class="close-hint-btn" onclick="closeHint()">✕</button>
-                    </div>
-                    <div id="bot-hint-text" class="bot-hint-text">
-                        <!-- AI hint will appear here -->
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <!-- Center: Main Content -->
         <div class="content-area">
 
@@ -1369,11 +1347,11 @@
                         </a>
                     </p>
                     <p class="step-intro">
-                        AIOLIA Technical measures are developed following <em>D3.1 Operational ethics guidelines on use cases related to human behaviour and cognition</em>.
+                        The full methodology of how this works is described in AIOLIA <em>D3.4 Mechanism for Evaluating Ethics Readiness Levels and Algorithmic Impact Assessment</em>.
                     </p>
                     <p class="step-intro">
-                        <a href="https://aiolia.eu/wp-content/uploads/2026/02/AIOLIA-D3.1-certified.pdf" target="_blank" rel="noopener noreferrer" class="arxiv-link">
-                            <span class="arxiv-badge">AIOLIA D3.1</span> View Operational Ethics Guidelines (PDF)
+                        <a href="https://aiolia.eu/wp-content/uploads/2026/07/AIOLIA-D3.4-final.pdf" target="_blank" rel="noopener noreferrer" class="arxiv-link">
+                            <span class="arxiv-badge">AIOLIA D3.4</span> View Full Methodology (PDF)
                         </a>
                     </p>
                     <p class="step-intro"><strong>Implementation &amp; hosting:</strong> RISE (Research Institutes of Sweden)</p>
@@ -1615,7 +1593,6 @@
 
     <script>
         let isProcessing = false;
-        let lifelinesRemaining = 10;
         let chartScores = [4];
         let chartIndicators = [];
         let assessmentTrace = [];
@@ -1898,11 +1875,6 @@
                     hideLoading();
                     
                     if (response.question) {
-                        // Update lifelines from response
-                        if (response.lifelines_remaining !== undefined) {
-                            lifelinesRemaining = response.lifelines_remaining;
-                            updateLifelinesDisplay();
-                        }
                         displayQuestion(response.question, response.score);
                     } else {
                         console.log('No question found, showing results');
@@ -1956,88 +1928,15 @@
                 $('#aiolia-measure-container').addClass('hidden').hide();
             }
             
-            // Store current question for bot help
+            // Store current question for the answer trace
             window.currentQuestion = question;
-            
+
             // Reset button states
             $('.answer-btn').removeClass('selected').prop('disabled', false);
-            
-            // Hide any previous hint
-            $('#bot-hint-container').hide();
-            
+
             // Show question card
             $('#question-card').removeClass('hidden').show();
-            $('#bot-help-sidebar').show();
             console.log('Question card should now be visible');
-        }
-
-        function getBotHelp() {
-            if (lifelinesRemaining <= 0) {
-                alert('No hints remaining!');
-                return;
-            }
-            
-            if (!window.currentQuestion) {
-                alert('No question loaded');
-                return;
-            }
-            
-            // Disable button and show loading
-            $('#bot-help-btn').prop('disabled', true).text('🤖 Getting help...');
-            
-            $.ajax({
-                url: '/get_llm_help',
-                type: 'POST',
-                contentType: 'application/json',
-                data: JSON.stringify({
-                    question: window.currentQuestion.question,
-                    question_number: window.currentQuestion.number
-                }),
-                success: function(response) {
-                    if (response.success) {
-                        // Update lifelines
-                        lifelinesRemaining = response.lifelines_remaining;
-                        updateLifelinesDisplay();
-                        
-                        // Show hint
-                        $('#bot-hint-text').text(response.hint);
-                        $('#bot-hint-container').slideDown();
-                        
-                        // Re-enable button if lifelines remain
-                        if (lifelinesRemaining > 0) {
-                            $('#bot-help-btn').prop('disabled', false).text('🤖 Bot Help');
-                        } else {
-                            $('#bot-help-btn').prop('disabled', true).text('🤖 No Hints Left');
-                        }
-                    } else {
-                        alert('Error: ' + (response.error || 'Unknown error'));
-                        $('#bot-help-btn').prop('disabled', false).text('🤖 Bot Help');
-                    }
-                },
-                error: function(xhr) {
-                    let errorMsg = 'Failed to get help';
-                    if (xhr.responseJSON && xhr.responseJSON.error) {
-                        errorMsg = xhr.responseJSON.error;
-                    }
-                    alert(errorMsg);
-                    $('#bot-help-btn').prop('disabled', false).text('🤖 Bot Help');
-                }
-            });
-        }
-
-        function closeHint() {
-            $('#bot-hint-container').slideUp();
-        }
-
-        function updateLifelinesDisplay() {
-            const emoji = lifelinesRemaining > 0 ? '💡' : '❌';
-            const text = lifelinesRemaining === 1 ? 'Hint' : 'Hints';
-            $('#lifelines-count-sidebar').text(`${emoji} ${lifelinesRemaining}`);
-            
-            // Disable bot help button if no lifelines
-            if (lifelinesRemaining <= 0) {
-                $('#bot-help-btn').prop('disabled', true).text('No Hints Left');
-            }
         }
 
         function displayResults(response) {

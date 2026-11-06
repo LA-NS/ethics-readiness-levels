@@ -485,19 +485,29 @@ def analyze_top_concerns():
     if not answers or len(score_progression) < 2:
         return []
     
+    # Question text is not kept in the session cookie, so read it from the database
+    conn = get_db()
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT number, question FROM questions")
+        question_texts = {row['number']: row['question'] for row in cur.fetchall()}
+    finally:
+        cur.close()
+        conn.close()
+
     # Track all indicators and find those that caused initial loss
     all_indicators = []
-    
-    for idx, (question_num, answer_data) in enumerate(answers.items()):
-        indicator = indicator_progression[idx] if idx < len(indicator_progression) else question_num
+
+    # Walk in the order answered: the session cookie sorts the answers dict by key
+    for idx, indicator in enumerate(indicator_progression):
         score_before = score_progression[idx] if idx < len(score_progression) else 4
         score_after = score_progression[idx + 1] if idx + 1 < len(score_progression) else score_before
         score_change = score_after - score_before
-        
+
         all_indicators.append({
             'indicator': str(indicator),
-            'answer': answer_data['answer'],
-            'question': answer_data.get('question', 'N/A'),
+            'answer': answers[indicator]['answer'],
+            'question': question_texts.get(indicator, 'N/A'),
             'score_change': score_change,
             'score_before': score_before,
             'score_after': score_after,
@@ -893,7 +903,7 @@ def post_answer():
     conn = get_db()
     cur = conn.cursor()
     try:
-        cur.execute("SELECT yes_score, no_score, question FROM questions WHERE number = ?", 
+        cur.execute("SELECT yes_score, no_score FROM questions WHERE number = ?",
                    (str(current_question_number),))
         row = cur.fetchone()
     finally:
@@ -907,10 +917,9 @@ def post_answer():
     score_change = row['yes_score'] if answer.lower() == 'yes' else row['no_score']
     session['score'] = max(0, round(session.get('score', 4) + score_change, 3))
     
-    # Store answer with question text
+    # Store answer only: question text would overflow the 4 KB session cookie
     session.setdefault('answers', {})[current_question_number] = {
-        'answer': answer,
-        'question': row['question']
+        'answer': answer
     }
     session['score_progression'].append(session['score'])
     

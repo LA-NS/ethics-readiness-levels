@@ -130,3 +130,6 @@ static/*.png
 
 # macOS
 .DS_Store
+
+# Citizen AIA offshoot
+citizen_aia/
