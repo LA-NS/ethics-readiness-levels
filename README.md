@@ -1,3 +1,5 @@
+**[Download the newest ERL tool here](https://github.com/LA-NS/ethics-readiness-levels/blob/v0.2-dev/ERL_Tool_v1.0.1.html)** (v1.0.1). On that page, click the download button (↓), then open the saved file in any web browser. It runs offline, with no installation.
+
 # Ethics Readiness Levels (ERLs)
 
 This repository contains the research paper and data for **Ethics Readiness Levels (ERLs)**, a four-level, iterative method to track how ethical reflection is implemented in the design of AI systems.
