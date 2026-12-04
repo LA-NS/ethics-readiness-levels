@@ -45,99 +45,171 @@ AIOLIA_LOGO_PATH = os.path.join(_assets, 'image-f0b7f3b3-5cdc-458a-9246-82244fc1
 MULTIRATE_LOGO_PATH = os.path.join(_assets, 'image-2b5b7c9d-8a8f-4093-9eca-90350e88f158.png')
 SOPRANO_LOGO_PATH = os.path.join(_assets, 'image-f7dcf37b-8aca-4fba-a834-eb4e7e0353a7.png')
 
-# AIOLIA technical measures mapped dynamically to the active indicator set.
-AIOLIA_TECHNICAL_MEASURES = [
-    "Using diverse and representative datasets to prevent bias during AI model design and training.",
-    "Conducting continuous bias testing and monitoring throughout the AI system's lifecycle.",
-    "Performing computational subgroup performance analysis to detect and mitigate bias across different demographic or user groups.",
-    "Implementing technical subgroup validation procedures, specifically applied in healthcare contexts, to ensure model fairness across patient populations.",
-    "Utilizing automated fairness drift detection to continuously monitor for emergent biases as the system operates in the real world.",
-    "Applying sensitivity analysis algorithms in models, such as automotive safety systems, to mathematically ensure fairness and robustness.",
-    "Executing automated monitoring of algorithmic moderation outcomes across different user groups to detect and prevent discriminatory effects.",
-    "Running automated, continuous fairness reviews of AI-generated risk scores in workplace and HR systems.",
-    "Integrating cultural and linguistic technical checks into security narrative models to computationally detect bias.",
-    "Designing user interfaces with direct, built-in consent mechanisms to protect user autonomy.",
-    "Enforcing digital access controls that restrict system access exclusively to individuals technically verified as understanding the AI's purpose and limitations.",
-    "Structuring the system architecture to technically minimize the total number of users with access to sensitive AI components.",
-    "Maintaining automated audit logs to ensure total technical traceability of AI outputs and decisions.",
-    "Automatically logging all human validation actions to maintain a transparent, verifiable record of human-in-the-loop oversight.",
-    "Generating and digitally storing case-level evidence chains and appeal records for AI decisions in healthcare settings.",
-    "Implementing standards-driven technical traceability that aligns directly with hardware safety artifacts in systems like automotive AI.",
-    "Applying strict technical version control mechanisms for both the AI models and their underlying datasets.",
-    "Utilizing role-based digital permissions to securely manage access and intervention capabilities within the system.",
-    "Building technical manual override and change mechanisms into the UI that allow human operators to alter or pause AI decisions.",
-    "Deploying restricted or undisclosed computational tooling in security contexts to technically enforce confidentiality.",
-    "Enforcing automated data quality, integrity, and validation protocols within the machine learning training pipeline.",
-    "Executing formal technical model auditing against established baseline computational metrics.",
-    "Conducting boundary testing to computationally map the absolute technical limits of the AI system's reliable performance.",
-    "Running continuous performance validation scripts to ensure the system consistently performs its intended tasks safely in real-time.",
-    "Designing and deploying resilient hardware and software architectures technically capable of withstanding errors, data corruption, or attacks.",
-    "Programming the UI to generate user-facing explanations that clarify the AI's functioning and limitations directly on the screen.",
-    "Creating automated, patient-facing plain-language summaries for AI-generated outputs in clinical settings.",
-    "Integrating automated explanation notices directly into the workflow of algorithmic moderation systems.",
-    "Providing simplified, dynamically generated technical explanations of AI tools tailored specifically for employees using workplace systems.",
-    "Displaying visual safety boundaries directly within the user interface for real-time applications like automotive AI.",
-    "Rendering mathematical confidence and uncertainty indicators on the screen alongside AI-generated outputs.",
-    "Implementing automated backend generation of documentation regarding model behavior to support technical explainability.",
-    "Executing strict, automated backend logging of all system decisions and user inputs for forensic traceability.",
-    "Applying clear, hardcoded UI labeling to explicitly distinguish AI-generated outputs from human-generated content.",
-    "Forcing users via the digital interface to input documented text justification before the system allows them to accept specific AI recommendations.",
-    "Triggering automated explanation prompts in the UI to force human reflection before confirming an AI-generated decision.",
-    "Displaying technical comparison views on-screen that explicitly contrast the AI's assessment with a human's assessment.",
-    "Enforcing bounded automation via hardcoded technical limits that restrict exactly what the AI can execute without a human override.",
-    "Conducting computational robustness and resilience testing against adverse conditions, corrupted data, or malicious attacks.",
-    "Performing comprehensive, technical hazard and failure-mode analysis on the system's underlying architecture.",
-    "Deploying algorithmic anomaly detection to automatically flag abnormal data patterns or potential system misuse.",
-    "Utilizing automated real-time content filtering algorithms to instantly block harmful or unsafe outputs.",
-    "Implementing automated behavior pattern detection models in virtual assistants to identify risks, abuse, or psychological distress.",
-    "Running continuous technical performance monitoring pipelines to mathematically ensure the system operates within defined safe parameters.",
-    "Automating the ongoing monitoring of algorithmic risk scores and generating instant digital alerts when thresholds are exceeded.",
-    "Building explicit technical safeguards directly into the code designed to detect and block attempted system misuse or manipulation.",
-    "Integrating automated control mechanisms that instantly pause, downgrade, rollback, or constrain system outputs when predefined risk thresholds are met.",
-    "Hardcoding Human-in-the-loop workflows directly into the software's operational pipeline so processes cannot advance without human input.",
-    "Designing specialized, secure clinician sign-off interfaces for authorizing AI-driven healthcare decisions.",
-    "Utilizing automated confidence flags that are technically wired to halt system execution and trigger mandatory human review.",
-    "Implementing technical safe-fail protocols that automatically shut down or default the system to a safe state during critical errors.",
-    "Deploying tiered severity appreciation systems powered by Large Language Model judges and specialized classification models.",
-    "Utilizing real-time algorithmic pattern detection to intercept harmful content in the milliseconds before it is disseminated to users.",
-    "Implementing explicit algorithmic jailbreak detection mechanisms to prevent users from bypassing the AI's safety filters.",
-    "Utilizing specially labeled and curated training datasets mathematically designed to teach the AI model its explicit safety boundaries.",
-    "Applying robust data encryption protocols to technically protect sensitive information and user privacy across the system.",
-    "Executing automated data anonymization and pseudonymization processes on datasets wherever technically feasible.",
-    "Implementing highly secure, restricted-access logging environments to protect the absolute integrity of system audit trails.",
-    "Designing backend infrastructure with restricted, isolated data access environments for processing highly sensitive personal information.",
-    "Hardcoding data minimization rules directly into the system's data collection APIs and storage architecture.",
-    "Building large-scale technical consent and data lifecycle management architectures, particularly for virtual assistants and HR platforms.",
-    "Utilizing algorithmic threshold-based classification models to drive automated content moderation decisions.",
-    "Configuring highly conservative, mathematically strict flagging thresholds in workplace tools to prevent algorithmic over-censorship.",
-    "Deploying context-aware natural language processing moderation models to protect freedom of expression in virtual assistants.",
-    "Implementing automated tiered response algorithms that apply proportional UI restrictions based on the calculated severity of the content.",
-    "Designing technical alternative-narrative generation models specifically for use in security and defense contexts.",
-    "Automating the programmatic generation and delivery of explanatory messages sent to users exactly when their content is restricted.",
-    "Recording technical logs of all automated moderation actions taken by the system.",
-    "Deploying specialized, secondary automated classifiers that are explicitly trained solely for harmful advice prevention.",
-    "Integrating separate, external software solutions via API that are specifically trained for rapid psychological or physical crisis detection.",
-    "Implementing multi-layered technical scope controls to strictly constrain the AI from generating advice beyond its designated boundaries.",
-    "Triggering automated UI explanations precisely at the moment user content is actively restricted, flagged, or taken down.",
-    "Integrating large-scale system logging and moderation records directly into the backend of underlying platform and payment architectures.",
-    "Constructing multi-layer, redundant, and self-monitoring hardware and software architectures to technically guarantee high system reliability.",
-    "Executing extreme technical resilience testing focused specifically on catastrophic hardware/software failures like sensor loss and cyberattacks.",
-    "Running automated validation cycles that computationally test the model's weights and outputs against standardized benchmark datasets.",
-    "Building specialized moderator escalation tools and buttons directly into the user interface for handling algorithmic borderline cases.",
-    "Implementing digital age verification API mechanisms to protect minors and ensure human safety at the point of access.",
-    "Automating the backend execution of account warnings or bans based strictly on a pre-defined computational tier of safety violations.",
-    "Building dynamic technical consent portals that allow users to actively toggle and adjust their data tracking preferences over time.",
-    "Deploying continuous output monitoring data pipelines to actively scan for and algorithmically block harmful psychological or physical advice.",
-    "Utilizing immutable, append-only logs that are cryptographically secured so they technically cannot be altered or deleted once written.",
-    "Automatically generating computational reasoning traces that allow independent auditors to reconstruct the exact logic path the AI took.",
-    "Embedding cryptographic artefacts like secure hashes and keys throughout the infrastructure to mathematically protect data integrity.",
-    "Conducting active, aggressive security penetration tests to computationally identify and patch technical vulnerabilities.",
-    "Requiring and verifying secure digital cryptographic signatures from both human reviewers and responsible engineers on final system outputs.",
-    "Creating specialized, interactive UI dashboards engineered explicitly to make the human review of algorithmic data drift highly efficient.",
-    "Automating the backend tracking, calculation, and reporting of specific system performance metrics like Mean Time To Repair.",
-    "Continuously tracking and computationally calculating the automated alert precision and recall rates of the AI system.",
-    "Executing computational disagreement analysis to mathematically identify where different models, humans, or data subsets diverge in their outputs."
+# AIOLIA Portfolio of Measures to Implement AI Ethics Requirements (ALTAI), MS01-MS119.
+# Each entry is (type, text); the measure ID is its position + 1, so ID 3 is MS03.
+# Type is TECH (technical), ORG (organisational) or BOTH.
+AIOLIA_MEASURES = [
+    ("TECH", "The AI system has built-in features that support human oversight and control for decision-making in critical areas"),  # MS01
+    ("ORG", "The organisation has defined a clear policy on high-risk or sensitive decisions that must involve human judgment"),  # MS02
+    ("TECH", "Automated decisions can be paused, overridden, or reversed by humans"),  # MS03
+    ("ORG", "Human oversight involves active review, validation, or challenge of system outputs"),  # MS04
+    ("ORG", "Oversight responsibilities are clearly defined and embedded into workflow"),  # MS05
+    ("TECH", "AI-assisted oversight is implemented when human capacity to perform meaningful oversight reaches its limits"),  # MS06
+    ("TECH", "Capabilities of AI oversight system are benchmarked and documented"),  # MS07
+    ("BOTH", "Predefined thresholds trigger automated intervention, human escalation, or system interruption when specified risks, failures, or anomalous behaviour are detected"),  # MS08
+    ("BOTH", "Controversial or morally ambiguous situations are referred to humans for decision making"),  # MS09
+    ("TECH", "When an AI system makes decisions with a high level of autonomy, it ensures that the decision stays within the scope or mandate defined by the provider or the user"),  # MS10
+    ("ORG", "The organisation has clearly defined what types of content, behaviour, or expression are restricted for AI use and why"),  # MS11
+    ("TECH", "AI system’s features and behaviours are aligned with its intended use and foreseen limitations"),  # MS12
+    ("ORG", "The scope of restrictions is documented and publicly communicated insofar as it is required by the existing regulation"),  # MS13
+    ("BOTH", "Restrictions are explained to users in a clear and accessible way"),  # MS14
+    ("BOTH", "The organisation monitors patterns of restriction to detect systemic censorship or bias"),  # MS15
+    ("ORG", "Moderation policies are periodically reviewed to ensure that they remain relevant and effective"),  # MS16
+    ("ORG", "Moderation policies take contextual and cultural factors into account"),  # MS17
+    ("ORG", "The organisation has put in place a mechanism for users to report, question, or contest restrictions or moderation decisions"),  # MS18
+    ("TECH", "When manipulation risks may arise, AI outputs and human-machine interactions are logged and documented"),  # MS19
+    ("BOTH", "Human oversight exists to review AI outputs for manipulative effects in sensitive or high-impact contexts"),  # MS20
+    ("ORG", "Risk analysis considers psychological, emotional, and behavioural influences on users, not only user information or technical AI performance"),  # MS21
+    ("BOTH", "Attention has been given during design to asymmetries of power, knowledge, or vulnerability between humans and the AI system"),  # MS22
+    ("ORG", "The organisation defines context-specific criteria distinguishing legitimate behavioural influence from unacceptable manipulation and monitors interactions against these criteria"),  # MS23
+    ("TECH", "Techniques that steer user behaviour through deception, coercion or exploitation are identified and prevented"),  # MS24
+    ("TECH", "Outputs are framed to support human reflection and to avoid immediate reaction, rather than pressure or exploit cognitive bias"),  # MS25
+    ("TECH", "Personalisation of AI interaction strategies that exploits user vulnerabilities is prevented"),  # MS26
+    ("BOTH", "The organisation addresses, in a specific operational context, unacceptable manipulative practices through corrective actions, design changes, or restrictions on AI use"),  # MS27
+    ("TECH", "AI system encourages users to make meaningful choices among relevant alternatives"),  # MS28
+    ("ORG", "The organisation assesses whether users experience human-machine interaction as coercive or misleading"),  # MS29
+    ("ORG", "User feedback and complaints related to perceived manipulation are systematically collected and reviewed"),  # MS30
+    ("BOTH", "Users are informed when system outputs are intended to influence decisions or behaviours"),  # MS31
+    ("TECH", "The AI system is designed to ensure that users are informed at appropriately defined time intervals or checkpoints that they are interacting with an AI system"),  # MS32
+    ("TECH", "AI systems display confidence scores or uncertainty metrics for AI-generated suggestions"),  # MS33
+    ("TECH", "Design is modular and layered to introduce system redundancy"),  # MS34
+    ("BOTH", "Potential failure modes in components, data and algorithms are identified, and associated risks are assessed and mitigated"),  # MS35
+    ("TECH", "AI outputs and system configurations are logged in a way that allows for external reconstruction of decision making"),  # MS36
+    ("TECH", "Data is traceable via dataset source, pre-processing, labelling, and version control"),  # MS37
+    ("TECH", "AI safety assessment is used to automatically classify content into safety categories (tiers of risks, harms) at scale"),  # MS38
+    ("ORG", "Safety categories are developed and reviewed collaboratively by technical and legal teams"),  # MS39
+    ("ORG", "Safety criteria and categories (risks, harms) are clearly defined, and content falling within prohibited categories is filtered out"),  # MS40
+    ("ORG", "Safety criteria are continuously assessed and updated against emerging patterns"),  # MS41
+    ("TECH", "Training data and model behaviour are steered or limited to safe domains"),  # MS42
+    ("TECH", "Measures are in place to prevent misuse and attempts to circumvent safeguards"),  # MS43
+    ("TECH", "Vulnerable users are identified, including via analysis of user behaviour and interaction patterns across multiple sessions"),  # MS44
+    ("TECH", "Additional safety measures are implemented for vulnerable users (e.g., indicators of acute personal crisis that trigger escalation to a support service)"),  # MS45
+    ("TECH", "A progressive escalation process is implemented from highlighting prohibited content to warning and user ban"),  # MS46
+    ("ORG", "Human moderators are involved in decision-making on high-risk content and user bans"),  # MS47
+    ("ORG", "Human moderators receive regular training on representative examples and data"),  # MS48
+    ("BOTH", "The organisation has implemented monitoring and checks against moderators’ bias and over-reliance"),  # MS49
+    ("ORG", "The organisation implements a policy to protect moderators’ well-being"),  # MS50
+    ("ORG", "The organisation promotes a safety-first culture"),  # MS51
+    ("BOTH", "The organisation embeds safety and traceability measures throughout development, deployment, and operation of AI systems"),  # MS52
+    ("ORG", "The organisation conducts independent audits of safety policies"),  # MS53
+    ("ORG", "Within existing regulatory limits, the organisation publicly discloses anonymised statistics on high-risk behaviour and significant safety risks"),  # MS54
+    ("ORG", "The organisation clearly defines and documents the purpose of personal data processing"),  # MS55
+    ("ORG", "Individuals are informed in clear and accessible language about personal data collection and use"),  # MS56
+    ("ORG", "Consent procedures are adapted to context to ensure informed and meaningful choice"),  # MS57
+    ("ORG", "Limitations of informed consent during AI use are assessed and documented"),  # MS58
+    ("BOTH", "Only data necessary for the stated purpose is collected and processed"),  # MS59
+    ("TECH", "Technical measures are in place to protect data from unauthorised access, loss, or misuse"),  # MS60
+    ("ORG", "Data retention periods are defined and enforced"),  # MS61
+    ("ORG", "Sensitive data is subject to appropriate additional safeguards"),  # MS62
+    ("ORG", "Data subjects can refuse or withdraw consent without penalty"),  # MS63
+    ("ORG", "Clear and accessible processes exist for individuals to exercise their data protection rights (e.g., access, correction, deletion), including easy access to contact information for the data controller"),  # MS64
+    ("ORG", "Data processing is documented to support accountability and audits"),  # MS65
+    ("ORG", "Data protection practices are reviewed following incidents, complaints, or regulatory changes"),  # MS66
+    ("ORG", "The organisation clearly communicates the intended purpose, scope, and use of the AI system to relevant stakeholders"),  # MS67
+    ("ORG", "The organisation clearly communicates how the AI system may affect individuals or groups"),  # MS68
+    ("BOTH", "The organisation monitors departures from the AI system’s intended purpose and scope of use and informs relevant stakeholders"),  # MS69
+    ("ORG", "Users are informed that their interaction is monitored and/or controlled by AI systems"),  # MS70
+    ("ORG", "Information about AI system functioning, capabilities, limitations, and safeguards is accessible to all relevant stakeholders to the degree needed and possible"),  # MS71
+    ("ORG", "Communication channels and formats are adapted to different roles, languages, digital literacy, and accessibility needs"),  # MS72
+    ("TECH", "Additional interaction safeguards beyond disclosure are implemented when user manipulation or psychological, emotional, and behavioural influences may arise"),  # MS73
+    ("ORG", "The organisation has a culture of considering non-standard design measures beyond user information (e.g., disrupting user experience or gamifying user interaction)"),  # MS74
+    ("TECH", "Explanations are relevant and address the main factors influencing the output or decision, at a level appropriate to the audience, context and consequences"),  # MS75
+    ("BOTH", "The organisation evaluates whether information provided to users produces adequate understanding, including key behavioural factors, limitations, and uncertainties in their interaction with AI system"),  # MS76
+    ("ORG", "Information and explanations provided about AI-supported decisions are sufficient to support meaningful review, justification, or contestation"),  # MS77
+    ("TECH", "Data used to design, train or configure the AI system is assessed alongside relevant fairness metrics for representativeness across relevant groups and contexts"),  # MS78
+    ("TECH", "Data audits are used to detect underrepresented cases (edge scenarios, rare hazards)"),  # MS79
+    ("ORG", "The organisation considers diversity criteria and their intersection across roles, locations, languages, or cultural characteristics"),  # MS80
+    ("ORG", "The organisation considers multiple stakeholder perspectives on fairness during AI system design"),  # MS81
+    ("ORG", "The organisation clearly communicates limitations on data diversity and fairness"),  # MS82
+    ("TECH", "Sensitivity analysis is used to check fairness across different inputs"),  # MS83
+    ("TECH", "AI decisions are assessed for consistency to ensure that comparable cases receive comparable outcomes"),  # MS84
+    ("BOTH", "AI outputs are reviewed for unintended disparate impacts"),  # MS85
+    ("ORG", "The organisation conducts appropriate fairness checks to assess and prevent unfair or stigmatising profiling"),  # MS86
+    ("TECH", "AI outputs are monitored for emerging bias over time, using context-appropriate fairness indicators"),  # MS87
+    ("BOTH", "Bias identification triggers corrective action (e.g., adjustment to data or organisational practices)"),  # MS88
+    ("ORG", "The organisation conducts focus groups (e.g., ‘disagreement analysis’ sessions) to identify the sources of unfairness or bias"),  # MS89
+    ("ORG", "Mechanisms exist for users to challenge outcomes perceived as unfair or discriminatory"),  # MS90
+    ("TECH", "AI system detects contexts indicating potential tension between AI agents / users or potential social conflict"),  # MS91
+    ("TECH", "AI system detects and avoids AI-generated content that may reduce individual or societal well-being, such as fake news, disinformation, or misinformation"),  # MS92
+    ("TECH", "AI system detects and discourages user behaviour that may reduce individual or societal well-being, such as violent actions or polarised opinions"),  # MS93
+    ("ORG", "The organisation collects and audits user reports on well-being impacts"),  # MS94
+    ("TECH", "AI system avoids interactional extremes that may cause undue influence on human behaviour (e.g. sycophancy or exaggeration)"),  # MS95
+    ("BOTH", "In clearly defined contexts, AI system promotes friction-by-design in human-machine interaction (e.g., realistic conversations where the AI system may contradict the user)"),  # MS96
+    ("BOTH", "AI system applies behavioural nudging only in documented and auditable contexts with specified trigger thresholds and objectives"),  # MS97
+    ("ORG", "The organisation has a policy and procedures for monitoring, assessing, and addressing unforeseen impacts of the AI system on individual and societal well-being"),  # MS98
+    ("ORG", "The organisation has defined clear boundaries and guidance for intended use of AI system, including when AI outputs should be questioned, verified, or supplemented with human input"),  # MS99
+    ("TECH", "AI system detects indicators of excessive psychological or emotional dependence and activates safeguards to limit over-reliance"),  # MS100
+    ("TECH", "AI system identifies high-impact decision points in the professional workflow and enforces human participation in decision-making"),  # MS101
+    ("ORG", "The organisation explicitly discourages treating AI outputs as definitive or infallible"),  # MS102
+    ("TECH", "AI interface discourages automatic or hasty user reaction (e.g., default approvals without human review)"),  # MS103
+    ("TECH", "AI system does not penalise users for rejecting, ignoring, or questioning AI suggestions"),  # MS104
+    ("ORG", "Training exists to support users in understanding AI capabilities and limitations, as well as related human capabilities and limitations"),  # MS105
+    ("ORG", "The organisation periodically reassesses reliance patterns as systems evolve or scale"),  # MS106
+    ("ORG", "Responsibility for AI outputs is explicitly defined and documented (e.g., ownership of decisions, approvals, and incident response)"),  # MS107
+    ("ORG", "Responsibility for monitoring harm indicators and responding to them is explicitly assigned"),  # MS108
+    ("ORG", "Responsibilities at operational, managerial and governance levels are defined to provide effective resolution of conflicts and tensions"),  # MS109
+    ("ORG", "An escalation procedure is defined with the organisation’s hierarchy for resolving unclear or disputed responsibility assignments"),  # MS110
+    ("ORG", "“No gaps”: responsibility assignments are maintained across system updates, handover, or organisational changes"),  # MS111
+    ("ORG", "Responsibility assignments are integrated into validation, governance, and risk management processes"),  # MS112
+    ("ORG", "Auditable Standard Operating Procedures exist for AI design and validation"),  # MS113
+    ("ORG", "Changes to models, data or AI system are documented and traceable"),  # MS114
+    ("BOTH", "Records are sufficient to support internal reviews, external audits, or regulatory scrutiny"),  # MS115
+    ("BOTH", "Audit findings are translated into corrective design action"),  # MS116
+    ("ORG", "Lessons from incidents, errors, or near-misses are systematically used to improve AI design and governance processes"),  # MS117
+    ("ORG", "Accountability assignments are periodically reviewed to remain aligned with legal obligations"),  # MS118
+    ("ORG", "Reflexive governance ensures that accountability mechanisms evolve at an appropriate pace as technologies, contexts, risks, or societal expectations change"),  # MS119
 ]
+
+# ALTAI requirement each measure belongs to, as (first ID, last ID, requirement).
+AIOLIA_REQUIREMENTS = [
+    (1, 18, "1a Oversight"),
+    (19, 32, "1b Human Autonomy and Agency"),
+    (33, 37, "2a Robustness and Reliability"),
+    (38, 54, "2b Human safety and non-maleficence"),
+    (55, 66, "3 Privacy and Data Governance"),
+    (67, 77, "4 Transparency"),
+    (78, 90, "5 Diversity, Non-discrimination, and Fairness"),
+    (91, 98, "6a Individual and Societal well-being"),
+    (99, 106, "6b Limit Over-reliance and Deskilling"),
+    (107, 119, "7 Accountability"),
+]
+
+AIOLIA_TECHNICAL_MEASURES = [text for _, text in AIOLIA_MEASURES]
+
+
+def aiolia_measure_code(measure_id):
+    """Portfolio code for a measure ID, e.g. 3 -> 'MS03'."""
+    return f'MS{int(measure_id):02d}'
+
+
+def aiolia_requirement(measure_id):
+    """ALTAI requirement label for a measure ID."""
+    for first, last, label in AIOLIA_REQUIREMENTS:
+        if first <= measure_id <= last:
+            return label
+    return None
+
+
+def aiolia_measure_entry(measure_id):
+    """Measure details as sent to the browser."""
+    measure_type, text = AIOLIA_MEASURES[measure_id - 1]
+    return {
+        'id': measure_id,
+        'code': aiolia_measure_code(measure_id),
+        'type': measure_type,
+        'requirement': aiolia_requirement(measure_id),
+        'text': text
+    }
 
 AIOLIA_MEASURE_MAP = {}
 
@@ -207,32 +279,32 @@ def build_manual_aiolia_seed_map():
     This is intentionally curated (not NLP/similarity based).
     """
     return {
-        # zero_case (removed all pairings scored < 5)
-        '1.1': 19, '1.2': 35, '1.2.1': 36,
-        '2': 40, '2.1': 25, '2.2': 46, '2.2.1': 85, '2.4': 46, '2.4.1.1': 47,
-        '3': 1, '3.1': 3, '3.3': 3, '3.3.1': 5,
-        '5': 8, '5.3': 37, '5.3.1': 29, '5.3.2': 29,
-        '6': 13, '6.1': 82,
-        '7': 48, '7.1': 14,
+        # IDs are AIOLIA Portfolio measures (3 = MS03). Indicators left out are
+        # intentionally unpaired.
+
+        # zero_case
+        '1.1': 28, '1.2.1': 103,
+        '2.1': 60, '2.2': 43, '2.4.1.1': 8,
+        '3.3': 85, '3.3.1': 88,
+        '5': 101, '5.3.2': 105,
+        '6': 115, '6.1': 36,
+        '7.1': 53,
 
         # gdpr_block
-        '8': 56, '8.1': 59, '8.3': 61, '8.3.1': 60, '8.3.2': 21, '8.3.3': 61,
-        '9': 80, '9.1': 61,
-        '10': 26, '10.1': 67, '10.1.1': 27, '10.1.2': 10, '10.1.3': 80,
-        '11': 78, '11.1': 78, '11.1.1': 78, '11.1.2': 27, '11.1.3': 80,
+        '8.1': 62, '8.3.1': 59, '8.3.2': 37,
+        '9': 64,
+        '10': 56, '10.1': 72, '10.1.3': 63,
+        '11': 44,
 
         # led_block
-        '15': 60, '15.1': 61, '15.1.1': 21, '15.1.2': 18, '15.2': 1, '15.2.1': 56,
-        '16': 61, '16.1': 61, '16.1.1': 18, '16.1.2': 15,
-        '17': 13, '17.2.1': 32, '17.3': 19, '17.3.1': 72,
+        '15.1.2': 65, '15.2.1': 62,
+        '17': 64, '17.2.1': 65,
 
         # ai_block
-        '18': 22, '18.1': 32,
-        '19': 76, '19.1': 44, '19.1.1': 40, '19.1.2': 17, '19.3': 32,
-        '20': 26, '20.1': 34, '20.2': 30, '20.3': 67,
-        '21': 38, '21.1': 41, '21.1.1': 51, '21.2': 48, '21.2.1': 19, '21.2.1.1': 87, '21.2.1.1.1': 29, '21.3': 31, '21.3.1': 76,
-        '22': 39, '22.1': 56, '22.2': 54, '22.3': 84, '22.4': 45,
-        '23': 29, '23.1': 29, '23.4': 27,
+        '19': 113, '19.1': 52, '19.1.1': 35, '19.1.2': 114, '19.3': 115,
+        '20': 71, '20.1': 32, '20.2': 33, '20.3': 77,
+        '21.1': 8, '21.1.1': 3, '21.2': 1, '21.3': 75, '21.3.1': 76,
+        '22': 35, '22.1': 60, '22.2': 43, '22.3': 43, '22.4': 107,
     }
 
 
@@ -252,10 +324,7 @@ def build_aiolia_measure_map():
         seed_id = get_seed_aiolia_id(indicator_number, seed_map)
         if not seed_id:
             continue
-        measure_map[indicator_number] = {
-            'id': seed_id,
-            'text': AIOLIA_TECHNICAL_MEASURES[seed_id - 1]
-        }
+        measure_map[indicator_number] = aiolia_measure_entry(seed_id)
 
     # Apply user overrides on top of curated seed mapping.
     overrides = load_aiolia_overrides()
@@ -263,10 +332,7 @@ def build_aiolia_measure_map():
         if indicator_number in indicator_numbers and override_measure_id == 0:
             measure_map.pop(indicator_number, None)
         elif indicator_number in indicator_numbers:
-            measure_map[indicator_number] = {
-                'id': override_measure_id,
-                'text': AIOLIA_TECHNICAL_MEASURES[override_measure_id - 1]
-            }
+            measure_map[indicator_number] = aiolia_measure_entry(override_measure_id)
 
     return measure_map
 
@@ -839,13 +905,15 @@ def get_aiolia_pairings():
             'question': row['question'],
             'block': row['block'],
             'default_aiolia_id': default_id,
+            'default_aiolia_code': aiolia_measure_code(default_id) if default_id else None,
             'default_aiolia_text': AIOLIA_TECHNICAL_MEASURES[default_id - 1] if default_id else None,
             'aiolia_id': current_measure['id'] if current_measure else None,
+            'aiolia_code': current_measure['code'] if current_measure else None,
             'aiolia_text': current_measure['text'] if current_measure else None,
             'is_overridden': row['number'] in overrides
         })
 
-    measures = [{'id': i + 1, 'text': text} for i, text in enumerate(AIOLIA_TECHNICAL_MEASURES)]
+    measures = [aiolia_measure_entry(i + 1) for i in range(len(AIOLIA_MEASURES))]
     return jsonify({
         'total_indicators': len(rows),
         'total_measures': len(AIOLIA_TECHNICAL_MEASURES),

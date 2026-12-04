@@ -132,7 +132,7 @@
             <a class="back-btn" href="/">Back to Assessment</a>
         </div>
         <p style="margin: 4px 0 14px 0; color: #666;">
-            Edit AIOLIA IDs per indicator. Leave blank for no technical measure.
+            Enter an AIOLIA Portfolio measure number per indicator (e.g. 3 for MS03, 1–119). Leave blank for no measure.
         </p>
 
         <div class="pairings-toolbar">
@@ -153,8 +153,8 @@
                         <th>Indicator</th>
                         <th>Block</th>
                         <th>Question</th>
-                        <th>AIOLIA ID</th>
-                        <th>Technical measure</th>
+                        <th>Measure no. (MS)</th>
+                        <th>AIOLIA measure</th>
                     </tr>
                 </thead>
                 <tbody id="pairings-tbody"></tbody>
@@ -185,7 +185,7 @@
                     aioliaPairingsData = response.pairings || [];
                     aioliaMeasuresById = {};
                     (response.measures || []).forEach(m => {
-                        aioliaMeasuresById[m.id] = m.text;
+                        aioliaMeasuresById[m.id] = `${m.code} (${m.type}): ${m.text}`;
                     });
                     const summary = `${response.total_indicators} indicators, ${response.total_measures} measures, ${response.overrides_count} manual override(s).`;
                     $('#pairings-summary').text(summary);
@@ -206,6 +206,7 @@
                     item.block,
                     item.question,
                     item.aiolia_text || '',
+                    item.aiolia_code || '',
                     item.default_aiolia_text || ''
                 ].join(' ').toLowerCase();
                 return haystack.includes(searchTerm);
@@ -224,14 +225,14 @@
                             <input
                                 type="number"
                                 min="1"
-                                max="90"
+                                max="119"
                                 class="aiolia-id-input"
                                 data-indicator="${escapeHtml(item.indicator)}"
                                 data-default-id="${defaultId}"
                                 value="${currentId}"
                             >
                         </td>
-                        <td class="pairing-measure-cell">${escapeHtml(item.aiolia_text || 'Not paired')}</td>
+                        <td class="pairing-measure-cell">${escapeHtml(aioliaMeasuresById[item.aiolia_id] || 'Not paired')}</td>
                     </tr>
                 `;
             });
@@ -270,7 +271,7 @@
                 }
 
                 const parsed = parseInt(rawValue, 10);
-                if (!Number.isInteger(parsed) || parsed < 1 || parsed > 90) {
+                if (!Number.isInteger(parsed) || parsed < 1 || parsed > 119) {
                     return;
                 }
 

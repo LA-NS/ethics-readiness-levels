@@ -1549,7 +1549,7 @@
             <div id="aiolia-measure-container" class="aiolia-measure-box hidden">
                 <div class="aiolia-measure-title">
                     <img src="/aiolia-logo" alt="AIOLIA logo" class="aiolia-logo-small">
-                    <span>AIOLIA Technical measure</span>
+                    <span>AIOLIA Measure</span>
                 </div>
                 <div class="aiolia-measure-text" id="aiolia-measure-text"></div>
             </div>
@@ -1921,7 +1921,7 @@
             }
 
             if (question.aiolia_measure && question.aiolia_measure.text) {
-                $('#aiolia-measure-text').text(`AIOLIA ${question.aiolia_measure.id}: ${question.aiolia_measure.text}`);
+                $('#aiolia-measure-text').text(`${question.aiolia_measure.code} (${question.aiolia_measure.type}): ${question.aiolia_measure.text}`);
                 $('#aiolia-measure-container').removeClass('hidden').show();
             } else {
                 $('#aiolia-measure-text').text('');
