@@ -1,3 +1,5 @@
+**[Download the newest ERL tool here](https://github.com/LA-NS/ethics-readiness-levels/blob/v0.2-dev/ERL_Tool_v1.0.1.html)** (v1.0.1). On that page, click the download button (↓), then open the saved file in any web browser. It runs offline, with no installation.
+
 # ERL Assessment Tool - Local Version
 
 ERL (Ethics Readiness Levels) / LPERL Assessment Tool is a completely local Flask web application that evaluates the ethical, legal, and privacy readiness of technology projects using validated framework questions.
